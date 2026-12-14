@@ -308,7 +308,10 @@
         </div>
         <div class="form-group">
           <label class="form-label">${isEdit ? 'Password Baru (kosongkan jika tidak diubah)' : 'Password (min. 6 karakter)'}</label>
-          <input type="password" id="u-pass" class="form-control" ${isEdit ? '' : 'required minlength="6"'} />
+          <div class="password-wrapper">
+            <input type="password" id="u-pass" class="form-control" ${isEdit ? '' : 'required minlength="6"'} />
+            <button type="button" class="password-toggle-btn" id="btn-toggle-u-pass" aria-label="Tampilkan password" title="Tampilkan password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+          </div>
         </div>
         <div class="flex-gap mt-2" style="justify-content:flex-end;">
           <button type="button" class="btn btn-outline" onclick="App.closeModal()">Batal</button>
@@ -316,6 +319,21 @@
         </div>
       </form>
     `);
+
+
+    document.getElementById('btn-toggle-u-pass')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const input = document.getElementById('u-pass');
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.innerHTML = isHidden
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+      const label = isHidden ? 'Sembunyikan password' : 'Tampilkan password';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    });
 
     document.getElementById('form-user').addEventListener('submit', async (e) => {
       e.preventDefault();
