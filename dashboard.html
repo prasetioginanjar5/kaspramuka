@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - APLIKASI KAS PRAMUKA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- SheetJS untuk baca & tulis file .xlsx asli -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Chart.js untuk grafik Dashboard Admin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="toast-container" id="toast-container"></div>
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-text" style="font-weight: 600; color: var(--scout-brown-800);">Memproses database...</p>
+  </div>
+
+  <!-- Modal Reusable -->
+  <div class="modal-overlay hidden" id="app-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 1.08rem; font-weight: 700;">Judul</h3>
+        <button type="button" class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Desktop & Drawer Mobile -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img id="brand-logo" src="assets/images/logo-pramuka.svg" alt="Logo" />
+        <div class="sidebar-brand-text">
+          <h1 id="brand-school-name">KAS PRAMUKA</h1>
+          <span id="brand-gudep-name">Gugus Depan</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-danger btn-sm btn-block" id="btn-logout">Keluar / Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle-btn" id="btn-menu-toggle" aria-label="Buka Menu">☰</button>
+          <div>
+            <span class="badge badge-brown" id="topbar-tp-badge">TP -</span>
+          </div>
+        </div>
+        <div class="flex-gap">
+          <div class="text-right">
+            <div id="topbar-user-name" style="font-size: 0.88rem; font-weight: 700;">-</div>
+            <div id="topbar-user-role" style="font-size: 0.74rem; color: var(--text-muted);">-</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- 1. DASHBOARD ADMIN -->
+        <section id="view-admin-dashboard" class="view-section hidden"></section>
+
+        <!-- 2. DASHBOARD USER / PENARIK KAS (Terbatas Hari Ini) -->
+        <section id="view-user-dashboard" class="view-section hidden"></section>
+
+        <!-- 3. KAS MINGGUAN -->
+        <section id="view-kas-mingguan" class="view-section hidden"></section>
+
+        <!-- 4. IURAN INSIDENTAL -->
+        <section id="view-insidental" class="view-section hidden"></section>
+
+        <!-- 5. DATA ANGGOTA (Admin) -->
+        <section id="view-anggota" class="view-section hidden"></section>
+
+        <!-- 6. PEMASUKAN & PENGELUARAN (Admin) -->
+        <section id="view-keuangan" class="view-section hidden"></section>
+
+        <!-- 7. LAPORAN & EXPORT XLSX (Admin) -->
+        <section id="view-laporan" class="view-section hidden"></section>
+
+        <!-- 8. TAHUN PELAJARAN (Admin) -->
+        <section id="view-tahun-pelajaran" class="view-section hidden"></section>
+
+        <!-- 9. PENGATURAN & AKUN (Admin) -->
+        <section id="view-pengaturan" class="view-section hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Khusus Mobile -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav"></nav>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/kas-mingguan.js"></script>
+  <script src="assets/js/insidental.js"></script>
+  <script src="assets/js/anggota.js"></script>
+  <script src="assets/js/keuangan.js"></script>
+  <script src="assets/js/laporan.js"></script>
+  <script src="assets/js/tahun-pelajaran.js"></script>
+  <script src="assets/js/pengaturan.js"></script>
+</body>
+</html>

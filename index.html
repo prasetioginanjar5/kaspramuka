@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APLIKASI KAS PRAMUKA</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="login-page">
+  <div class="login-card text-center">
+    <img src="assets/images/logo-pramuka.svg" alt="Logo Pramuka" class="login-logo" />
+    <h1 class="login-title">APLIKASI KAS PRAMUKA</h1>
+    <p class="login-subtitle mt-1">Memeriksa sesi dan koneksi database...</p>
+    <div class="spinner" style="margin: 1.5rem auto;"></div>
+  </div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script>
+    (function () {
+      const token = ApiClient.getToken();
+      const user = ApiClient.getStoredUser();
+      if (token && user) {
+        window.location.replace('dashboard.html');
+      } else {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</body>
+</html>
